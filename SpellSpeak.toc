@@ -1,0 +1,7 @@
+## Interface: 16001
+## Title: SpellSpeak
+## Notes: Custom roleplay speeches for spells and abilities
+## Author: Jason
+## Version: 0.1.0
+
+SpellSpeak.lua
