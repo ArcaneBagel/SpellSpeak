@@ -1,6 +1,9 @@
+# Local editor and operating system files
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local WoW settings and generated packages
 WTF/
 *.zip
