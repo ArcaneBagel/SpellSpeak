@@ -22,8 +22,8 @@ background:SetPoint("BOTTOMRIGHT", mainFrame, "BOTTOMRIGHT", -8, 8)
 background:SetColorTexture(unpack(theme.backgroundColor))
 
 local titleBar = mainFrame:CreateTexture(nil, "BORDER")
-titleBar:SetPoint("TOPLEFT", mainFrame, "TOPLEFT", 8, -8)
-titleBar:SetPoint("TOPRIGHT", mainFrame, "TOPRIGHT", -8, -8)
+titleBar:SetPoint("TOPLEFT", mainFrame, "TOPLEFT", 10, -8)
+titleBar:SetPoint("TOPRIGHT", mainFrame, "TOPRIGHT", -10, -8)
 titleBar:SetHeight(40)
 titleBar:SetColorTexture(unpack(theme.titleBarColor))
 
@@ -43,10 +43,10 @@ end)
 
 local sidebarFrame = CreateFrame("Frame", nil, mainFrame)
 sidebarFrame:SetWidth(170)
-sidebarFrame:SetPoint("TOPLEFT", mainFrame, "TOPLEFT", 8, -48)
-sidebarFrame:SetPoint("BOTTOMLEFT", mainFrame, "BOTTOMLEFT", 8, 8)
+sidebarFrame:SetPoint("TOPLEFT", mainFrame, "TOPLEFT", 10, -48)
+sidebarFrame:SetPoint("BOTTOMLEFT", mainFrame, "BOTTOMLEFT", 10, 8)
 
-local sidebarTexture = sidebarFrame:CreateTexture(nil, "BACKGROUND")
+local sidebarTexture = mainFrame:CreateTexture(nil, "BACKGROUND")
 sidebarTexture:SetAllPoints(sidebarFrame)
 sidebarTexture:SetColorTexture(unpack(theme.sidebarColor))
 
@@ -58,5 +58,4 @@ local borderFrame = CreateFrame(
 )
 
 borderFrame:SetAllPoints(mainFrame)
-borderFrame:SetFrameLevel(mainFrame:GetFrameLevel() + 20)
 borderFrame:EnableMouse(false)
