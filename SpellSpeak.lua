@@ -36,7 +36,8 @@ local theme = {
     titleBarColor = { 0.18, 0.12, 0.07, 1 },
     borderColor = { 0.55, 0.36, 0.16, 1 },
     accentColor = { 0.85, 0.65, 0.30, 1 },
-    textColor = { 0.95, 0.89, 0.76, 1 }
+    textColor = { 0.95, 0.89, 0.76, 1 },
+    sidebarColor = { 0.12, 0.095, 0.07, 1 }
 }
 
 local background = mainFrame:CreateTexture(nil, "BACKGROUND")
@@ -44,8 +45,8 @@ background:SetAllPoints(mainFrame)
 background:SetColorTexture(unpack(theme.backgroundColor))
 
 local titleBar = mainFrame:CreateTexture(nil, "BORDER")
-titleBar:SetPoint("TOPLEFT")
-titleBar:SetPoint("TOPRIGHT")
+titleBar:SetPoint("TOPLEFT", mainFrame, "TOPLEFT", 10, -8)
+titleBar:SetPoint("TOPRIGHT", mainFrame, "TOPRIGHT", -10, -8)
 titleBar:SetHeight(40)
 titleBar:SetColorTexture(unpack(theme.titleBarColor))
 
@@ -62,6 +63,26 @@ closeButton:SetText("X")
 closeButton:SetScript("OnClick", function()
     mainFrame:Hide()
 end)
+
+local sidebarFrame = CreateFrame("Frame", nil, mainFrame)
+sidebarFrame:SetWidth(170)
+sidebarFrame:SetPoint("TOPLEFT", mainFrame, "TOPLEFT", 16, -48)
+sidebarFrame:SetPoint("BOTTOMLEFT", mainFrame, "BOTTOMLEFT", 16, 8)
+
+local sidebarTexture = sidebarFrame:CreateTexture(nil, "BACKGROUND")
+sidebarTexture:SetAllPoints(sidebarFrame)
+sidebarTexture:SetColorTexture(unpack(theme.sidebarColor))
+
+local borderFrame = CreateFrame(
+    "Frame",
+    nil,
+    mainFrame,
+    "DialogBorderNoCenterTemplate"
+)
+
+borderFrame:SetAllPoints(mainFrame)
+borderFrame:SetFrameLevel(mainFrame:GetFrameLevel() + 10)
+borderFrame:EnableMouse(false)
 
 SLASH_SPELLSPEAK1 = "/spellspeak"
 SlashCmdList["SPELLSPEAK"] = function (msg)
