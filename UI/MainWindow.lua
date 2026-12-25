@@ -21,7 +21,7 @@ background:SetPoint("TOPLEFT", mainFrame, "TOPLEFT", 8, -8)
 background:SetPoint("BOTTOMRIGHT", mainFrame, "BOTTOMRIGHT", -8, 8)
 background:SetColorTexture(unpack(theme.backgroundColor))
 
-local titleBar = mainFrame:CreateTexture(nil, "BORDER")
+local titleBar = mainFrame:CreateTexture(nil, "BACKGROUND", nil, 1)
 titleBar:SetPoint("TOPLEFT", mainFrame, "TOPLEFT", 10, -8)
 titleBar:SetPoint("TOPRIGHT", mainFrame, "TOPRIGHT", -10, -8)
 titleBar:SetHeight(40)
@@ -49,6 +49,25 @@ sidebarFrame:SetPoint("BOTTOMLEFT", mainFrame, "BOTTOMLEFT", 10, 8)
 local sidebarTexture = mainFrame:CreateTexture(nil, "BACKGROUND")
 sidebarTexture:SetAllPoints(sidebarFrame)
 sidebarTexture:SetColorTexture(unpack(theme.sidebarColor))
+
+local contentFrame = CreateFrame("Frame", nil, mainFrame)
+contentFrame:SetPoint("TOPLEFT", sidebarFrame, "TOPRIGHT", 10, 0)
+contentFrame:SetPoint("BOTTOMRIGHT", mainFrame, "BOTTOMRIGHT", -10, 10)
+
+local dashboardFrame = CreateFrame("Frame", nil, contentFrame)
+
+local dashboardTitle = contentFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+dashboardTitle:SetPoint("TOPLEFT", contentFrame, "TOPLEFT", 10, -10)
+dashboardTitle:SetText("Dashboard")
+
+local dashboardButton = CreateFrame("Button", nil, sidebarFrame)
+dashboardButton:SetSize(150, 32)
+dashboardButton:SetPoint("TOPLEFT", sidebarFrame, "TOPLEFT", 0, -10)
+dashboardButton:SetNormalFontObject("GameFontNormalLarge")
+dashboardButton:SetText("Dashboard")
+dashboardButton:SetScript("OnClick", function()
+    print("Dashboard clicked!")
+end)
 
 local borderFrame = CreateFrame(
     "Frame",
