@@ -13,7 +13,13 @@ local theme = {
     borderColor = { 0.55, 0.36, 0.16, 1 },
     accentColor = { 0.85, 0.65, 0.30, 1 },
     textColor = { 0.95, 0.89, 0.76, 1 },
-    sidebarColor = { 0.12, 0.095, 0.07, 1 }
+    sidebarColor = { 0.12, 0.095, 0.07, 1 },
+    collectionPanelColor = { 0.13, 0.12, 0.11, 1 }
+}
+
+local collection = {
+    id = "warlock-dialogue",
+    name = "Warlock Dialogue"
 }
 
 local background = mainFrame:CreateTexture(nil, "BACKGROUND")
@@ -54,20 +60,30 @@ local contentFrame = CreateFrame("Frame", nil, mainFrame)
 contentFrame:SetPoint("TOPLEFT", sidebarFrame, "TOPRIGHT", 10, 0)
 contentFrame:SetPoint("BOTTOMRIGHT", mainFrame, "BOTTOMRIGHT", -10, 10)
 
-local dashboardFrame = CreateFrame("Frame", nil, contentFrame)
+local dialogueStudioFrame = CreateFrame("Frame", nil, contentFrame)
+dialogueStudioFrame:SetAllPoints(contentFrame)
 
-local dashboardTitle = contentFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-dashboardTitle:SetPoint("TOPLEFT", contentFrame, "TOPLEFT", 10, -10)
-dashboardTitle:SetText("Dashboard")
+local dialogueStudioTitle = dialogueStudioFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+dialogueStudioTitle:SetPoint("TOPLEFT", dialogueStudioFrame, "TOPLEFT", 10, -10)
+dialogueStudioTitle:SetText("Dialogue Studio")
 
-local dashboardButton = CreateFrame("Button", nil, sidebarFrame)
-dashboardButton:SetSize(150, 32)
-dashboardButton:SetPoint("TOPLEFT", sidebarFrame, "TOPLEFT", 0, -10)
-dashboardButton:SetNormalFontObject("GameFontNormalLarge")
-dashboardButton:SetText("Dashboard")
-dashboardButton:SetScript("OnClick", function()
-    print("Dashboard clicked!")
+local dialogueStudioButton = CreateFrame("Button", nil, sidebarFrame)
+dialogueStudioButton:SetSize(150, 32)
+dialogueStudioButton:SetPoint("TOPLEFT", sidebarFrame, "TOPLEFT", 0, -10)
+dialogueStudioButton:SetNormalFontObject("GameFontNormalLarge")
+dialogueStudioButton:SetText("Dialogue Studio")
+dialogueStudioButton:SetScript("OnClick", function()
+    print("Dialogue Studio clicked!")
 end)
+
+local collectionsFrame = CreateFrame("Frame", nil, dialogueStudioFrame)
+collectionsFrame:SetSize(160, 300)
+collectionsFrame:SetPoint("TOPLEFT", dialogueStudioFrame, "TOPLEFT", 10, -45)
+
+local collectionsTexture = collectionsFrame:CreateTexture(nil, "BACKGROUND")
+collectionsTexture:SetAllPoints(collectionsFrame)
+collectionsTexture:SetColorTexture(unpack(theme.collectionPanelColor))
+
 
 local borderFrame = CreateFrame(
     "Frame",
