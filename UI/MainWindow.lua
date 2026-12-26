@@ -1,20 +1,33 @@
 local addonName, addon = ...
 
 local mainFrame = CreateFrame("Frame", nil, UIParent)
+mainFrame:SetFrameStrata("DIALOG")
 mainFrame:SetSize(700, 500)
 mainFrame:SetPoint("CENTER")
+mainFrame:SetMovable(true)
+mainFrame:EnableMouse(true)
+mainFrame:RegisterForDrag("LeftButton")
 mainFrame:Hide()
+
+mainFrame:SetScript("OnDragStart", function(self)
+    self:StartMoving()
+end)
+
+mainFrame:SetScript("OnDragStop", function(self)
+    self:StopMovingOrSizing()
+end)
 
 addon.MainWindow = mainFrame
 
 local theme = {
-    backgroundColor = { 0.09, 0.075, 0.06, 0.96 },
+    backgroundColor = { 0.09, 0.075, 0.06, 1 },
     titleBarColor = { 0.18, 0.12, 0.07, 1 },
     borderColor = { 0.55, 0.36, 0.16, 1 },
     accentColor = { 0.85, 0.65, 0.30, 1 },
     textColor = { 0.95, 0.89, 0.76, 1 },
     sidebarColor = { 0.12, 0.095, 0.07, 1 },
-    collectionPanelColor = { 0.13, 0.12, 0.11, 1 }
+    collectionPanelColor = { 0.13, 0.12, 0.11, 1 },
+    selectedCollectionColor = { 0.35, 0.23, 0.10, 1 }
 }
 
 local collection = {
@@ -22,7 +35,9 @@ local collection = {
     name = "Warlock Dialogue"
 }
 
-local background = mainFrame:CreateTexture(nil, "BACKGROUND")
+local selectedCollectionId = nil
+
+local background = mainFrame:CreateTexture(nil, "BACKGROUND", nil, -1)
 background:SetPoint("TOPLEFT", mainFrame, "TOPLEFT", 8, -8)
 background:SetPoint("BOTTOMRIGHT", mainFrame, "BOTTOMRIGHT", -8, 8)
 background:SetColorTexture(unpack(theme.backgroundColor))
@@ -84,7 +99,22 @@ local collectionsTexture = collectionsFrame:CreateTexture(nil, "BACKGROUND")
 collectionsTexture:SetAllPoints(collectionsFrame)
 collectionsTexture:SetColorTexture(unpack(theme.collectionPanelColor))
 
+local collectionButton = CreateFrame("Button", nil, collectionsFrame)
+collectionButton:SetSize(140, 30)
+collectionButton:SetPoint("TOPLEFT", collectionsFrame, "TOPLEFT", 10, -5)
+collectionButton:SetNormalFontObject("GameFontNormal")
+collectionButton:SetText(collection.name)
 
+local collectionHighlight = collectionButton:CreateTexture(nil, "BACKGROUND")
+collectionHighlight:SetAllPoints(collectionButton)
+collectionHighlight:SetColorTexture(unpack(theme.selectedCollectionColor))
+collectionHighlight:Hide()
+
+collectionButton:SetScript("OnClick", function()
+    selectedCollectionId = collection.id
+    print("Selected collection: ".. collection.name)
+    collectionHighlight:Show()
+end)
 local borderFrame = CreateFrame(
     "Frame",
     nil,
