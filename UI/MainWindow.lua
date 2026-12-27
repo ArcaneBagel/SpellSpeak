@@ -60,11 +60,9 @@ titleText:SetPoint("LEFT", titleBar, "LEFT", 16, 0)
 titleText:SetText(addonName)
 titleText:SetTextColor(unpack(theme.textColor))
 
-local closeButton = CreateFrame("Button", nil, mainFrame)
+local closeButton = CreateFrame("Button", nil, mainFrame, "UIPanelCloseButton")
 closeButton:SetSize(32, 32)
 closeButton:SetPoint("TOPRIGHT", mainFrame, "TOPRIGHT", -4, -4)
-closeButton:SetNormalFontObject("GameFontNormalLarge")
-closeButton:SetText("X")
 closeButton:SetScript("OnClick", function()
     mainFrame:Hide()
 end)
@@ -153,3 +151,8 @@ local borderFrame = CreateFrame(
 
 borderFrame:SetAllPoints(mainFrame)
 borderFrame:EnableMouse(false)
+
+local testFrame = CreateFrame("Frame", nil, UIParent, "PortraitFrameTemplate")
+testFrame:SetSize(700, 500)
+testFrame:SetPoint("CENTER")
+testFrame:Show()
