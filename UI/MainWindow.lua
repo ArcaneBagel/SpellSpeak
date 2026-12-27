@@ -41,6 +41,7 @@ local dialogueEntry = {
     text = "Come forth, Jhazlos!"
 }
 
+-- Tracks the selected collection independently of its display name.
 local selectedCollectionId = nil
 
 local background = mainFrame:CreateTexture(nil, "BACKGROUND", nil, -1)
@@ -120,15 +121,27 @@ local dialogueEntriesFrame = CreateFrame("Frame", nil, dialogueStudioFrame)
 dialogueEntriesFrame:SetPoint("TOPLEFT", collectionsFrame, "TOPRIGHT", 10, 0)
 dialogueEntriesFrame:SetPoint("BOTTOMRIGHT", dialogueStudioFrame, "BOTTOMRIGHT", -10, 10)
 
-local dialogueEntryLabel = dialogueEntriesFrame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+local dialogueEntryLabel = dialogueEntriesFrame:CreateFontString(nil,
+    "OVERLAY", "GameFontNormal")
 dialogueEntryLabel:SetPoint("TOPLEFT", dialogueEntriesFrame, "TOPLEFT", 10, -10)
 dialogueEntryLabel:SetText(dialogueEntry.text)
+-- Dialogue remains hidden until its collection is selected.
 dialogueEntryLabel:Hide()
 
-collectionButton:SetScript("OnClick", function()
+-- Keep displayed dialogue synchronized with the selected collection.
+local function updateDialogueVisibility(selectedId)
+    if (selectedId == dialogueEntry.collectionId) then
+        dialogueEntryLabel:Show()
+    else
+        dialogueEntryLabel:Hide()
+    end
+end
+
+collectionButton:SetScript("OnClick", function ()
     selectedCollectionId = collection.id
     print("Selected collection: ".. collection.name)
     collectionHighlight:Show()
+    updateDialogueVisibility(selectedCollectionId)
 end)
 
 local borderFrame = CreateFrame(
