@@ -88,9 +88,14 @@ collectionButton:SetPoint("TOPLEFT", collectionsFrame, "TOPLEFT", 10, -5)
 collectionButton:SetNormalFontObject("GameFontNormal")
 collectionButton:SetText(collection.name)
 
+local collectionHover = collectionButton:CreateTexture(nil, "BACKGROUND")
+collectionHover:SetAllPoints(collectionButton)
+collectionHover:SetAtlas("Options_List_Hover")
+collectionHover:Hide()
+
 local collectionHighlight = collectionButton:CreateTexture(nil, "BACKGROUND")
 collectionHighlight:SetAllPoints(collectionButton)
-collectionHighlight:SetColorTexture(unpack(theme.selectedCollectionColor))
+collectionHighlight:SetAtlas("Options_List_Active")
 collectionHighlight:Hide()
 
 local dialogueEntriesFrame = CreateFrame("Frame", nil, dialogueStudioFrame)
@@ -113,6 +118,11 @@ dialogueEntryHighlight:SetAllPoints(dialogueEntryButton)
 dialogueEntryHighlight:SetColorTexture(unpack(theme.selectedDialogueColor))
 dialogueEntryHighlight:Hide()
 
+local dialogueDetailsFrame = CreateFrame("Frame", nil, dialogueStudioFrame, "InsetFrameTemplate")
+dialogueDetailsFrame:SetSize(200, 300)
+dialogueDetailsFrame:SetPoint("TOPRIGHT", -10, -45)
+dialogueDetailsFrame:Hide()
+
 -- Keep displayed dialogue synchronized with the selected collection.
 local function updateDialogueVisibility(selectedId)
     if selectedId == dialogueEntry.collectionId then
@@ -130,6 +140,13 @@ collectionButton:SetScript("OnClick", function()
     collectionHighlight:Show()
     dialogueEntryHighlight:Hide()
     updateDialogueVisibility(selectedCollectionId)
+end)
+
+collectionButton:SetScript("OnEnter", function()
+    collectionHover:Show()
+end)
+collectionButton:SetScript("OnLeave", function()
+    collectionHover:Hide()
 end)
 
 dialogueEntryButton:SetScript("OnClick", function()
