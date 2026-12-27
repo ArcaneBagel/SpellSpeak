@@ -1,12 +1,14 @@
 local addonName, addon = ...
 
-local mainFrame = CreateFrame("Frame", nil, UIParent)
+-- Use Blizzard's native portrait frame for Codexia's Forever Bronze theme.
+local mainFrame = CreateFrame("Frame", nil, UIParent, "PortraitFrameTemplate")
 mainFrame:SetFrameStrata("DIALOG")
 mainFrame:SetSize(700, 500)
 mainFrame:SetPoint("CENTER")
 mainFrame:SetMovable(true)
 mainFrame:EnableMouse(true)
 mainFrame:RegisterForDrag("LeftButton")
+mainFrame.TitleContainer.TitleText:SetText(addonName)
 mainFrame:Hide()
 
 mainFrame:SetScript("OnDragStart", function(self)
@@ -20,11 +22,6 @@ end)
 addon.MainWindow = mainFrame
 
 local theme = {
-    backgroundColor = { 0.09, 0.075, 0.06, 1 },
-    titleBarColor = { 0.18, 0.12, 0.07, 1 },
-    borderColor = { 0.55, 0.36, 0.16, 1 },
-    accentColor = { 0.85, 0.65, 0.30, 1 },
-    textColor = { 0.95, 0.89, 0.76, 1 },
     sidebarColor = { 0.12, 0.095, 0.07, 1 },
     collectionPanelColor = { 0.13, 0.12, 0.11, 1 },
     selectedCollectionColor = { 0.35, 0.23, 0.10, 1 }
@@ -44,35 +41,12 @@ local dialogueEntry = {
 -- Tracks the selected collection independently of its display name.
 local selectedCollectionId = nil
 
-local background = mainFrame:CreateTexture(nil, "BACKGROUND", nil, -1)
-background:SetPoint("TOPLEFT", mainFrame, "TOPLEFT", 8, -8)
-background:SetPoint("BOTTOMRIGHT", mainFrame, "BOTTOMRIGHT", -8, 8)
-background:SetColorTexture(unpack(theme.backgroundColor))
-
-local titleBar = mainFrame:CreateTexture(nil, "BACKGROUND", nil, 1)
-titleBar:SetPoint("TOPLEFT", mainFrame, "TOPLEFT", 10, -8)
-titleBar:SetPoint("TOPRIGHT", mainFrame, "TOPRIGHT", -10, -8)
-titleBar:SetHeight(40)
-titleBar:SetColorTexture(unpack(theme.titleBarColor))
-
-local titleText = mainFrame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-titleText:SetPoint("LEFT", titleBar, "LEFT", 16, 0)
-titleText:SetText(addonName)
-titleText:SetTextColor(unpack(theme.textColor))
-
-local closeButton = CreateFrame("Button", nil, mainFrame, "UIPanelCloseButton")
-closeButton:SetSize(32, 32)
-closeButton:SetPoint("TOPRIGHT", mainFrame, "TOPRIGHT", -4, -4)
-closeButton:SetScript("OnClick", function()
-    mainFrame:Hide()
-end)
-
 local sidebarFrame = CreateFrame("Frame", nil, mainFrame)
 sidebarFrame:SetWidth(170)
 sidebarFrame:SetPoint("TOPLEFT", mainFrame, "TOPLEFT", 10, -48)
 sidebarFrame:SetPoint("BOTTOMLEFT", mainFrame, "BOTTOMLEFT", 10, 8)
 
-local sidebarTexture = mainFrame:CreateTexture(nil, "BACKGROUND")
+local sidebarTexture = sidebarFrame:CreateTexture(nil, "BACKGROUND")
 sidebarTexture:SetAllPoints(sidebarFrame)
 sidebarTexture:SetColorTexture(unpack(theme.sidebarColor))
 
@@ -128,31 +102,16 @@ dialogueEntryLabel:Hide()
 
 -- Keep displayed dialogue synchronized with the selected collection.
 local function updateDialogueVisibility(selectedId)
-    if (selectedId == dialogueEntry.collectionId) then
+    if selectedId == dialogueEntry.collectionId then
         dialogueEntryLabel:Show()
     else
         dialogueEntryLabel:Hide()
     end
 end
 
-collectionButton:SetScript("OnClick", function ()
+collectionButton:SetScript("OnClick", function()
     selectedCollectionId = collection.id
     print("Selected collection: ".. collection.name)
     collectionHighlight:Show()
     updateDialogueVisibility(selectedCollectionId)
 end)
-
-local borderFrame = CreateFrame(
-    "Frame",
-    nil,
-    mainFrame,
-    "DialogBorderNoCenterTemplate"
-)
-
-borderFrame:SetAllPoints(mainFrame)
-borderFrame:EnableMouse(false)
-
-local testFrame = CreateFrame("Frame", nil, UIParent, "PortraitFrameTemplate")
-testFrame:SetSize(700, 500)
-testFrame:SetPoint("CENTER")
-testFrame:Show()
