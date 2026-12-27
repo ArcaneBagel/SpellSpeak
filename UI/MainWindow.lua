@@ -35,6 +35,12 @@ local collection = {
     name = "Warlock Dialogue"
 }
 
+local dialogueEntry = {
+    id = "summon-voidwalker-1",
+    collectionId = "warlock-dialogue",
+    text = "Come forth, Jhazlos!"
+}
+
 local selectedCollectionId = nil
 
 local background = mainFrame:CreateTexture(nil, "BACKGROUND", nil, -1)
@@ -110,11 +116,21 @@ collectionHighlight:SetAllPoints(collectionButton)
 collectionHighlight:SetColorTexture(unpack(theme.selectedCollectionColor))
 collectionHighlight:Hide()
 
+local dialogueEntriesFrame = CreateFrame("Frame", nil, dialogueStudioFrame)
+dialogueEntriesFrame:SetPoint("TOPLEFT", collectionsFrame, "TOPRIGHT", 10, 0)
+dialogueEntriesFrame:SetPoint("BOTTOMRIGHT", dialogueStudioFrame, "BOTTOMRIGHT", -10, 10)
+
+local dialogueEntryLabel = dialogueEntriesFrame:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+dialogueEntryLabel:SetPoint("TOPLEFT", dialogueEntriesFrame, "TOPLEFT", 10, -10)
+dialogueEntryLabel:SetText(dialogueEntry.text)
+dialogueEntryLabel:Hide()
+
 collectionButton:SetScript("OnClick", function()
     selectedCollectionId = collection.id
     print("Selected collection: ".. collection.name)
     collectionHighlight:Show()
 end)
+
 local borderFrame = CreateFrame(
     "Frame",
     nil,
