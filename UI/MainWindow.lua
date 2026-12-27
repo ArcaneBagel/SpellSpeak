@@ -24,7 +24,8 @@ addon.MainWindow = mainFrame
 local theme = {
     sidebarColor = { 0.12, 0.095, 0.07, 1 },
     collectionPanelColor = { 0.13, 0.12, 0.11, 1 },
-    selectedCollectionColor = { 0.35, 0.23, 0.10, 1 }
+    selectedCollectionColor = { 0.35, 0.23, 0.10, 1 },
+    selectedDialogueColor = { 0.35, 0.23, 0.10, 1 }
 }
 
 local collection = {
@@ -40,6 +41,9 @@ local dialogueEntry = {
 
 -- Tracks the selected collection independently of its display name.
 local selectedCollectionId = nil
+
+-- Tracks the selected dialogue entry independently of collection selection.
+local selectedDialogueEntryId = nil
 
 local sidebarFrame = CreateFrame("Frame", nil, mainFrame)
 sidebarFrame:SetWidth(170)
@@ -93,25 +97,43 @@ local dialogueEntriesFrame = CreateFrame("Frame", nil, dialogueStudioFrame)
 dialogueEntriesFrame:SetPoint("TOPLEFT", collectionsFrame, "TOPRIGHT", 10, 0)
 dialogueEntriesFrame:SetPoint("BOTTOMRIGHT", dialogueStudioFrame, "BOTTOMRIGHT", -10, 10)
 
-local dialogueEntryLabel = dialogueEntriesFrame:CreateFontString(nil,
-    "OVERLAY", "GameFontNormal")
-dialogueEntryLabel:SetPoint("TOPLEFT", dialogueEntriesFrame, "TOPLEFT", 10, -10)
-dialogueEntryLabel:SetText(dialogueEntry.text)
+local dialogueEntryButton = CreateFrame("Button", nil, dialogueEntriesFrame)
+dialogueEntryButton:SetSize(200, 30)
+dialogueEntryButton:SetPoint("TOPLEFT", dialogueEntriesFrame, "TOPLEFT", 10, -10)
 -- Dialogue remains hidden until its collection is selected.
-dialogueEntryLabel:Hide()
+dialogueEntryButton:Hide()
+
+local dialogueEntryLabel = dialogueEntryButton:CreateFontString(nil,
+    "OVERLAY", "GameFontNormal")
+dialogueEntryLabel:SetPoint("LEFT", dialogueEntryButton, "LEFT", 10, 0)
+dialogueEntryLabel:SetText(dialogueEntry.text)
+
+local dialogueEntryHighlight = dialogueEntryButton:CreateTexture(nil, "BACKGROUND")
+dialogueEntryHighlight:SetAllPoints(dialogueEntryButton)
+dialogueEntryHighlight:SetColorTexture(unpack(theme.selectedDialogueColor))
+dialogueEntryHighlight:Hide()
 
 -- Keep displayed dialogue synchronized with the selected collection.
 local function updateDialogueVisibility(selectedId)
     if selectedId == dialogueEntry.collectionId then
-        dialogueEntryLabel:Show()
+        dialogueEntryButton:Show()
     else
-        dialogueEntryLabel:Hide()
+        dialogueEntryButton:Hide()
     end
 end
 
 collectionButton:SetScript("OnClick", function()
     selectedCollectionId = collection.id
-    print("Selected collection: ".. collection.name)
+    -- Clear the previous dialogue selection when selecting a collection.
+    selectedDialogueEntryId = nil
+    print("Selected collection: " .. collection.name)
     collectionHighlight:Show()
+    dialogueEntryHighlight:Hide()
     updateDialogueVisibility(selectedCollectionId)
+end)
+
+dialogueEntryButton:SetScript("OnClick", function()
+    selectedDialogueEntryId = dialogueEntry.id
+    print("Selected dialogue: " .. dialogueEntry.text)
+    dialogueEntryHighlight:Show()
 end)
