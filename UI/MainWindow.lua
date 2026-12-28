@@ -68,6 +68,8 @@ local collectionsFrame = CreateFrame("Frame", nil, dialogueStudioFrame,
 collectionsFrame:SetSize(160, 300)
 collectionsFrame:SetPoint("TOPLEFT", dialogueStudioFrame, "TOPLEFT", 10, -45)
 
+local collectionsTitle = collectionsFrame:CreateFontString()
+
 local collectionButton = CreateFrame("Button", nil, collectionsFrame)
 collectionButton:SetSize(140, 30)
 collectionButton:SetPoint("TOPLEFT", collectionsFrame, "TOPLEFT", 10, -5)
