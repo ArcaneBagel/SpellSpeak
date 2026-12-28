@@ -3,7 +3,7 @@ local addonName, addon = ...
 -- Use Blizzard's native portrait frame for Codexia's Forever Bronze theme.
 local mainFrame = CreateFrame("Frame", nil, UIParent, "PortraitFrameTemplate")
 mainFrame:SetFrameStrata("DIALOG")
-mainFrame:SetSize(700, 500)
+mainFrame:SetSize(900, 500)
 mainFrame:SetPoint("CENTER")
 mainFrame:SetMovable(true)
 mainFrame:EnableMouse(true)
@@ -20,13 +20,6 @@ mainFrame:SetScript("OnDragStop", function(self)
 end)
 
 addon.MainWindow = mainFrame
-
-local theme = {
-    sidebarColor = { 0.12, 0.095, 0.07, 1 },
-    collectionPanelColor = { 0.13, 0.12, 0.11, 1 },
-    selectedCollectionColor = { 0.35, 0.23, 0.10, 1 },
-    selectedDialogueColor = { 0.35, 0.23, 0.10, 1 }
-}
 
 local collection = {
     id = "warlock-dialogue",
@@ -45,14 +38,10 @@ local selectedCollectionId = nil
 -- Tracks the selected dialogue entry independently of collection selection.
 local selectedDialogueEntryId = nil
 
-local sidebarFrame = CreateFrame("Frame", nil, mainFrame)
+local sidebarFrame = CreateFrame("Frame", nil, mainFrame, "InsetFrameTemplate")
 sidebarFrame:SetWidth(170)
 sidebarFrame:SetPoint("TOPLEFT", mainFrame, "TOPLEFT", 10, -48)
 sidebarFrame:SetPoint("BOTTOMLEFT", mainFrame, "BOTTOMLEFT", 10, 8)
-
-local sidebarTexture = sidebarFrame:CreateTexture(nil, "BACKGROUND")
-sidebarTexture:SetAllPoints(sidebarFrame)
-sidebarTexture:SetColorTexture(unpack(theme.sidebarColor))
 
 local contentFrame = CreateFrame("Frame", nil, mainFrame)
 contentFrame:SetPoint("TOPLEFT", sidebarFrame, "TOPRIGHT", 10, 0)
@@ -74,13 +63,10 @@ dialogueStudioButton:SetScript("OnClick", function()
     print("Dialogue Studio clicked!")
 end)
 
-local collectionsFrame = CreateFrame("Frame", nil, dialogueStudioFrame)
+local collectionsFrame = CreateFrame("Frame", nil, dialogueStudioFrame,
+    "InsetFrameTemplate")
 collectionsFrame:SetSize(160, 300)
 collectionsFrame:SetPoint("TOPLEFT", dialogueStudioFrame, "TOPLEFT", 10, -45)
-
-local collectionsTexture = collectionsFrame:CreateTexture(nil, "BACKGROUND")
-collectionsTexture:SetAllPoints(collectionsFrame)
-collectionsTexture:SetColorTexture(unpack(theme.collectionPanelColor))
 
 local collectionButton = CreateFrame("Button", nil, collectionsFrame)
 collectionButton:SetSize(140, 30)
@@ -98,9 +84,25 @@ collectionHighlight:SetAllPoints(collectionButton)
 collectionHighlight:SetAtlas("Options_List_Active")
 collectionHighlight:Hide()
 
+local dialogueDetailsFrame = CreateFrame("Frame", nil, dialogueStudioFrame,
+    "InsetFrameTemplate")
+dialogueDetailsFrame:SetSize(200, 300)
+dialogueDetailsFrame:SetPoint("TOPRIGHT", -10, -45)
+dialogueDetailsFrame:Hide()
+
 local dialogueEntriesFrame = CreateFrame("Frame", nil, dialogueStudioFrame)
 dialogueEntriesFrame:SetPoint("TOPLEFT", collectionsFrame, "TOPRIGHT", 10, 0)
-dialogueEntriesFrame:SetPoint("BOTTOMRIGHT", dialogueStudioFrame, "BOTTOMRIGHT", -10, 10)
+dialogueEntriesFrame:SetPoint("BOTTOMRIGHT", dialogueDetailsFrame, "BOTTOMLEFT", -10, 10)
+
+local dialogueDetailsTitle = dialogueDetailsFrame:CreateFontString(nil, "OVERLAY",
+    "GameFontNormalLarge")
+dialogueDetailsTitle:SetPoint("TOPLEFT", dialogueDetailsFrame, "TOPLEFT", 15, -15)
+dialogueDetailsTitle:SetText("Dialogue Details")
+
+local dialogueDetailsText = dialogueDetailsFrame:CreateFontString(nil, "OVERLAY",
+    "GameFontHighlight")
+dialogueDetailsText:SetPoint("TOPLEFT", dialogueDetailsTitle, "BOTTOMLEFT", 0, -15)
+dialogueDetailsText:SetText(dialogueEntry.text)
 
 local dialogueEntryButton = CreateFrame("Button", nil, dialogueEntriesFrame)
 dialogueEntryButton:SetSize(200, 30)
@@ -113,15 +115,15 @@ local dialogueEntryLabel = dialogueEntryButton:CreateFontString(nil,
 dialogueEntryLabel:SetPoint("LEFT", dialogueEntryButton, "LEFT", 10, 0)
 dialogueEntryLabel:SetText(dialogueEntry.text)
 
+local dialogueEntryHover = dialogueEntryButton:CreateTexture(nil, "BACKGROUND")
+dialogueEntryHover:SetAllPoints(dialogueEntryButton)
+dialogueEntryHover:SetAtlas("Options_List_Hover")
+dialogueEntryHover:Hide()
+
 local dialogueEntryHighlight = dialogueEntryButton:CreateTexture(nil, "BACKGROUND")
 dialogueEntryHighlight:SetAllPoints(dialogueEntryButton)
-dialogueEntryHighlight:SetColorTexture(unpack(theme.selectedDialogueColor))
+dialogueEntryHighlight:SetAtlas("Options_List_Active")
 dialogueEntryHighlight:Hide()
-
-local dialogueDetailsFrame = CreateFrame("Frame", nil, dialogueStudioFrame, "InsetFrameTemplate")
-dialogueDetailsFrame:SetSize(200, 300)
-dialogueDetailsFrame:SetPoint("TOPRIGHT", -10, -45)
-dialogueDetailsFrame:Hide()
 
 -- Keep displayed dialogue synchronized with the selected collection.
 local function updateDialogueVisibility(selectedId)
@@ -139,6 +141,7 @@ collectionButton:SetScript("OnClick", function()
     print("Selected collection: " .. collection.name)
     collectionHighlight:Show()
     dialogueEntryHighlight:Hide()
+    dialogueDetailsFrame:Hide()
     updateDialogueVisibility(selectedCollectionId)
 end)
 
@@ -153,4 +156,12 @@ dialogueEntryButton:SetScript("OnClick", function()
     selectedDialogueEntryId = dialogueEntry.id
     print("Selected dialogue: " .. dialogueEntry.text)
     dialogueEntryHighlight:Show()
+    dialogueDetailsFrame:Show()
+end)
+
+dialogueEntryButton:SetScript("OnEnter", function()
+    dialogueEntryHover:Show()
+end)
+dialogueEntryButton:SetScript("OnLeave", function()
+    dialogueEntryHover:Hide()
 end)
