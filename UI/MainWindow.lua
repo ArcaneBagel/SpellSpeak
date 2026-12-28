@@ -68,11 +68,14 @@ local collectionsFrame = CreateFrame("Frame", nil, dialogueStudioFrame,
 collectionsFrame:SetSize(160, 300)
 collectionsFrame:SetPoint("TOPLEFT", dialogueStudioFrame, "TOPLEFT", 10, -45)
 
-local collectionsTitle = collectionsFrame:CreateFontString()
+local collectionsTitle = collectionsFrame:CreateFontString(nil, "OVERLAY",
+    "GameFontNormalLarge")
+collectionsTitle:SetPoint("TOPLEFT", collectionsFrame, 15, -15)
+collectionsTitle:SetText("Collections")
 
 local collectionButton = CreateFrame("Button", nil, collectionsFrame)
-collectionButton:SetSize(140, 30)
-collectionButton:SetPoint("TOPLEFT", collectionsFrame, "TOPLEFT", 10, -5)
+collectionButton:SetSize(130, 30)
+collectionButton:SetPoint("TOPLEFT", collectionsTitle, "BOTTOMLEFT", 0, -15)
 collectionButton:SetNormalFontObject("GameFontNormal")
 collectionButton:SetText(collection.name)
 
@@ -92,9 +95,15 @@ dialogueDetailsFrame:SetSize(200, 300)
 dialogueDetailsFrame:SetPoint("TOPRIGHT", -10, -45)
 dialogueDetailsFrame:Hide()
 
-local dialogueEntriesFrame = CreateFrame("Frame", nil, dialogueStudioFrame)
+local dialogueEntriesFrame = CreateFrame("Frame", nil, dialogueStudioFrame,
+    "InsetFrameTemplate")
 dialogueEntriesFrame:SetPoint("TOPLEFT", collectionsFrame, "TOPRIGHT", 10, 0)
-dialogueEntriesFrame:SetPoint("BOTTOMRIGHT", dialogueDetailsFrame, "BOTTOMLEFT", -10, 10)
+dialogueEntriesFrame:SetPoint("BOTTOMRIGHT", dialogueDetailsFrame, "BOTTOMLEFT", -10, 0)
+
+local dialogueEntriesTitle = dialogueEntriesFrame:CreateFontString(nil, "OVERLAY",
+    "GameFontNormalLarge")
+dialogueEntriesTitle:SetPoint("TOPLEFT", dialogueEntriesFrame, "TOPLEFT", 15, -15)
+dialogueEntriesTitle:SetText("Dialogue Entries")
 
 local dialogueDetailsTitle = dialogueDetailsFrame:CreateFontString(nil, "OVERLAY",
     "GameFontNormalLarge")
@@ -108,7 +117,7 @@ dialogueDetailsText:SetText(dialogueEntry.text)
 
 local dialogueEntryButton = CreateFrame("Button", nil, dialogueEntriesFrame)
 dialogueEntryButton:SetSize(200, 30)
-dialogueEntryButton:SetPoint("TOPLEFT", dialogueEntriesFrame, "TOPLEFT", 10, -10)
+dialogueEntryButton:SetPoint("TOPLEFT", dialogueEntriesTitle, "BOTTOMLEFT", 0, -15)
 -- Dialogue remains hidden until its collection is selected.
 dialogueEntryButton:Hide()
 
