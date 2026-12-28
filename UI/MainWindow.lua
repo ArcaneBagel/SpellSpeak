@@ -63,6 +63,24 @@ dialogueStudioButton:SetScript("OnClick", function()
     print("Dialogue Studio clicked!")
 end)
 
+-- Dialogue Studio is the active page until additional navigation is implemented.
+local dialogueStudioHighlight = dialogueStudioButton:CreateTexture(nil, "BACKGROUND")
+dialogueStudioHighlight:SetAllPoints(dialogueStudioButton)
+dialogueStudioHighlight:SetAtlas("Options_List_Active")
+
+local dialogueStudioHover = dialogueStudioButton:CreateTexture(nil, "BACKGROUND")
+dialogueStudioHover:SetAllPoints(dialogueStudioButton)
+dialogueStudioHover:SetAtlas("Options_List_Hover")
+dialogueStudioHover:Hide()
+
+dialogueStudioButton:SetScript("OnEnter", function()
+    dialogueStudioHover:Show()
+end)
+
+dialogueStudioButton:SetScript("OnLeave", function()
+    dialogueStudioHover:Hide()
+end)
+
 local collectionsFrame = CreateFrame("Frame", nil, dialogueStudioFrame,
     "InsetFrameTemplate")
 collectionsFrame:SetSize(160, 300)
